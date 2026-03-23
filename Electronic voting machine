@@ -1,0 +1,50 @@
+# EVM Machine using Dictionary, Tuple, and String
+
+def evm_machine():
+    print("===== Welcome to EVM Voting System =====\n")
+
+    # Tuple to store candidate names (immutable)
+    candidates = tuple(input("Enter candidate names (comma separated): ").split(","))
+
+    # Clean spaces using string methods
+    candidates = tuple(name.strip() for name in candidates)
+
+    # Dictionary to store votes
+    votes = {candidate: 0 for candidate in candidates}
+
+    print("\nCandidates List:")
+    for candidate in candidates:
+        print(candidate)
+
+    # Voting process
+    while True:
+        vote = input("\nEnter your vote (candidate name) or type 'exit' to stop: ").strip()
+
+        if vote.lower() == 'exit':
+            break
+
+        # Check if candidate exists
+        if vote in votes:
+            votes[vote] += 1
+            print("Vote recorded successfully!")
+        else:
+            print("Invalid candidate! Try again.")
+
+    # Display results
+    print("\n===== Voting Results =====")
+    for candidate, count in votes.items():
+        print(f"{candidate}: {count} votes")
+
+    # Find winner
+    max_votes = max(votes.values())
+    winners = [candidate for candidate, count in votes.items() if count == max_votes]
+
+    print("\n===== Winner =====")
+    if len(winners) == 1:
+        print(f"Winner is {winners[0]} with {max_votes} votes 🎉")
+    else:
+        print("It's a tie between:", ", ".join(winners))
+
+
+# Run the EVM system
+evm_machine()
